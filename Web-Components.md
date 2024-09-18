@@ -311,6 +311,3 @@ class SomeComponent extends HTMLElement {
   }
 }
 ```
-
-## Why not a framework?
-In an ideal world, writing web components would be a dependency-free, 
