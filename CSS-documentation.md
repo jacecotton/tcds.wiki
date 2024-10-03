@@ -3,7 +3,7 @@ CSS is written primarily two ways: [shared CSS](#shared-css)—written in Sass, 
 ## Shared CSS
 Shared CSS is written with Sass using the SCSS syntax. SCSS files are kept in their relevant module folders, colocated with other relevant code (JS, Twig, etc.) They are then all imported from the `index.scss` file at root.
 
-This compiled stylesheet is then added to the document with a `title="tcds"` attribute, which allows custom element shadow DOMs to identify it and import it into its scope.
+This compiled stylesheet is then added to the document with a `title="tcds"` attribute, which allows custom element shadow DOMs to identify it and import it into their scope.
 
 There are three primary stylesheet types: `props`, `globals`, and `utilities`.
 
