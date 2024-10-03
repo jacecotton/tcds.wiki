@@ -209,7 +209,7 @@ class ClickCounter extends declarative(HTMLElement) {
 }
 ```
 
-`mountedCallback` is useful for doing anything that depends upon the component's internal markup, like querying elements and setting up event listeners. To optimize time to first render, defer any operations you possibly can to `mountedCallback` (rather than doing so in the `constructor` or `connectedCallback`).
+`mountedCallback` is useful for doing anything that depends upon the component's internal markup, like querying elements and setting up event listeners. To optimize time to first render, defer any operations you possibly can to `mountedCallback` rather than in the `constructor` or `connectedCallback`. (The obvious exception to this would be something like fetching data from an API endpoint or making other external network requests, which should be done in the `constructor`.)
 
 As `updatedCallback` is called after every render, avoid performing expensive or redundant operations, or accidentally causing infinite recursion.
 
