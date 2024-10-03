@@ -14,7 +14,7 @@ There are three primary stylesheet types: `props`, `globals`, and `utilities`.
 `utilities` files contain functional classes, such as for font sizes or background colors. They are **opt-in effects** and thus have the highest specificity (imported last, each declaration marked with `!important`). They are not namespaced, as we do not want to have competing design choices if they are explicitly opted into on downstream websites.
 
 ## Constructed CSS
-Constructed CSS is written in JavaScript using the [Constructable StyleSheets API](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet). They are written as internal properties of custom element classes, and then adopted into their shadow roots.
+Constructed CSS is written in JavaScript using the [Constructable StyleSheets API](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet). They are written as internal properties of custom element classes, and then adopted into their `shadowRoot`.
 
 For convenience, we use [`constructable-style-loader`](https://github.com/alextech/constructable-style-loader) to allow us to write the CSS in a separate file (typically just called `style.css`, colocated with the respective JavaScript file), and then `import` it as an object that we can adopt.
 
