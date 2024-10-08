@@ -3,7 +3,7 @@ Each component's documentation page features an API section, which provides a ta
 API tables are generally self-explanatory if you're familiar with [custom elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) and terminology common to UI frameworks like [React](https://reactjs.org/) and [Vue](https://vuejs.org/). If not, the basics are as follows.
 
 ## Attributes
-Custom element attributes allow component users to specify the look and behavior of a component. Besides standard attributes (like `class`, `id`, `data-` attributes, etc.), there are two types of attributes:
+Custom element attributes allow component users to specify the look and behavior of an instance of a component. Besides standard attributes (like `class`, `id`, `data-` attributes, etc.), there are two types of attributes:
 
 * **Props** — these are static configuration options that component users (template authors, page builders, etc.) specify and are not changed by the component code, such as the `size` of a [Button](https://tcds.onrender.com/components/interface/button) or the `label` of a [Tab](https://tcds.onrender.com/components/interface/tabs).
 * **State** — a component's internal state is sometimes reflected as an attribute on the component's DOM element, such as whether a [Dialog](https://tcds.onrender.com/components/interface/dialog) is currently `open`. In these cases, the initial state of a component can be specified by its user by setting the corresponding attribute. However, the attribute may be overridden in response to internal state changes. The component's state can still then be programmatically manipulated by changing the attribute.
