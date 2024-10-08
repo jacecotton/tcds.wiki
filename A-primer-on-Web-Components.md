@@ -198,7 +198,7 @@ However, a recommended best practice is to reflect internal properties to the DO
 
 ```js
 class ClickCounter extends declarative(HTMLElement) {
-  observedAttributes = ["count"];
+  static observedAttributes = ["count"];
 
   constructor() {
     ...
