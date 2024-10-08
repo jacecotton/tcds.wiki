@@ -194,6 +194,53 @@ customElements.define("click-counter", ClickCounter);
 > * When a request task is fired, the template will be dynamically re-evaluated, then the live shadow DOM will be selectively updated based on the calculated differences to the template. This helps maintain end-user state (like form inputs and selections) while reducing total DOM operations.
 </details>
 
+However, a recommended best practice is to reflect internal properties to the DOM and vice versa. Property getters should pull from the element's respective attributes, and setters should set/toggle attributes. Thus, `requestUpdate` should be called primarily, if not only, in `attributeChangedCallback` (which runs any time an attribute specified in `observedAttributes` is changed).
+
+```js
+class ClickCounter extends declarative(HTMLElement) {
+  observedAttributes = ["count"];
+
+  constructor() {
+    ...
+  }
+
+  get template() {
+    // Bind the count property to the template, and call a `clickHandler` method
+    // on click.
+    return `
+      <button onclick="this.getRootNode().host.clickHandler()">
+        Clicked ${this.count} times
+      </button>
+    `;
+  }
+
+  connectedCallback() {
+    ...
+  }
+
+  attributeChangedCallback() {
+    this.requestUpdate();
+  }
+
+  clickHandler() {
+    // Update the state when the button is clicked. Note that no mind is paid
+    // here to the markup or render cycle — all we need to worry about is
+    // associating a user action with a piece of state.
+    this.count++;
+  }
+
+  get count() {
+    return this.hasAttribute("count") ? Number(this.getAttribute("count")) : 0;
+  }
+
+  set count(value) {
+    this.setAttribute("count", String(value));
+  }
+}
+
+customElements.define("click-counter", ClickCounter);
+```
+
 #### Component lifecycle
 In addition to built-in lifecycle callbacks, the `declarative` mixin provides two methods for hooking into the update process: `mountedCallback` and `updatedCallback`. You may want to use these in response to component renders for performing *imperative* operations that cannot be expressed declaratively in the template (such as DOM manipulation).
 
