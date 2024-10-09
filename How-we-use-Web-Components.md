@@ -17,7 +17,7 @@ class ClickCounter extends declarative(HTMLElement) {
     this.attachShadow({mode: "open"});
   }
 
-  template() {
+  get template() {
     return `
       <button>Clicked 0 times</button>
     `;
@@ -98,7 +98,7 @@ class ClickCounter extends declarative(HTMLElement) {
   get template() {
     // Bind the count property to the template, and call a `clickHandler` method
     // on click.
-    return `
+    return html`
       <button onclick="this.getRootNode().host.clickHandler()">
         Clicked ${this.count} times
       </button>
@@ -150,7 +150,7 @@ class ClickCounter extends declarative(HTMLElement) {
   get template() {
     // Bind the count property to the template, and call a `clickHandler` method
     // on click.
-    return `
+    return html`
       <button onclick="this.getRootNode().host.clickHandler()">
         Clicked ${this.count} times
       </button>
@@ -288,7 +288,7 @@ import {declarative, importSharedStyles} from "../utilities/index.js";
 
 class SomeComponent extends declarative(HTMLElement) {
   get template() {
-    return importSharedStyles() + `
+    return importSharedStyles() + html`
       ...
     `;
   }
