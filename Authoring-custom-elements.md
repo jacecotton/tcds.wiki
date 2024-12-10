@@ -10,26 +10,26 @@ The following governs the creation of custom elements, including designing respe
 ```html
 <!-- fallback experience: normal h[2-6] + p progression -->
 <!-- note reflected tab state: tcds-tab[selected?] -->
-<tcds-tabs headings="h2">
+<tcds-tabs>
   <tcds-tab>
-    <h2>My tab 1</h2>
+    <h2 slot="title">My tab 1</h2>
     <p>My tab content 1</p>
   </tcds-tab>
   <tcds-tab selected>
-    <h2>My tab 2</h2>
+    <h2 slot="title">My tab 2</h2>
     <p>My tab content 2</p>
   </tcds-tab>
 </tcds-tabs>
 
 <!-- fallback experience: normal h[2-6] + p progression -->
 <!-- note reflected section state: tcds-accordion-section[open?] -->
-<tcds-accordion headings="h2">
+<tcds-accordion>
   <tcds-accordion-section>
-    <h2>My accordion 1</h2>
+    <h2 slot="title">My accordion 1</h2>
     <p>My accordion content 1</p>
   </tcds-accordion-section>
   <tcds-accordion-section open>
-    <h2>My accordion 2</h2>
+    <h2 slot="title">My accordion 2</h2>
     <p>My accordion content 2</p>
   </tcds-accordion-section>
 </tcds-accordion>
