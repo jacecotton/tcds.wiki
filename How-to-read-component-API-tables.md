@@ -12,7 +12,7 @@ The "Attributes" section of a component's API table will specify whether an attr
 
 In almost all cases, each attribute corresponds to an internal property of the component instance's DOM object (e.g. `<tcds-dialog open>` == `Dialog.open`).
 
-### Attribute types
+### Attribute value types
 Technically, all HTML attribute values are either [strings](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/Strings) or [null](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null).
 
 Sometimes, a component's API will specify that an attribute needs to be of the type `number`, `boolean`, or `array`. In these cases, the attribute value itself will still be added as a string, but the value will need to be such that it can be type casted as the specified type by the component code.
