@@ -87,7 +87,7 @@ class FruitList extends declarative(HTMLElement) {
 </details>
 
 ## Reactivity
-`requestUpdate` will trigger a re-evaluation of the `template` and re-apply it to the shadow root. So, you can interpolate data (strings, data coerce-able to strings, and expressions that evaluate to strings) inside the template, and then make any relevant data reactive by calling `requestUpdate` when that data changes (using setters, proxies, schedulers, etc.)
+`requestUpdate` will trigger a re-evaluation of the `template` and re-apply it to the shadow root. So, you can interpolate data (strings, data coerce-able to strings, and expressions that evaluate to strings) inside the template, and then make any relevant data reactive by calling `requestUpdate` when that data changes (using setters, proxies, fetch requests, etc.)
 
 ```js
 class ClickCounter extends declarative(HTMLElement) {
