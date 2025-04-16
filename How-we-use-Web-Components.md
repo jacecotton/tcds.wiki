@@ -3,7 +3,7 @@ Most of our components are [custom elements](https://developer.mozilla.org/en-US
 * For more information on Web Components generally, see [Web Components - MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)
 * For best practices for authoring custom elements, see [Custom Element Best Practices - web.dev](https://web.dev/articles/custom-elements-best-practices)
 
-The Design System provides some utilities to cover functional gaps in creating custom elements.
+This page documents utilities the Design System provides to cover functional gaps in creating custom elements, as well as other helpful tips. For how we design custom elements, see [[How to design custom elements]].
 
 ## Declarative templating
 Import and use the `declarative` [class mixin](https://justinfagnani.com/2015/12/21/real-mixins-with-javascript-classes/) to be able to define your shadow DOM markup in a `template` property, and trigger (re-)renders with `requestUpdate`. (This only works for [elements that can have a shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow#elements_you_can_attach_a_shadow_to).)
