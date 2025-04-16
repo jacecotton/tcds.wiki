@@ -364,7 +364,7 @@ class SomeComponent extends declarative(HTMLElement) {
 }
 ```
 
-Generally, waiting for the definition to load is sufficient, but for extreme cases, the `declarative` mixin provides a `whenMounted` promise which resolves at the same time `mountedCallback` is invoked (see [&sect; Component lifecycle](#component-lifecycle)).
+Generally, waiting for the definition to load is sufficient, but for extreme cases, the `declarative` mixin provides a `whenMounted` promise which resolves at the same time `mountedCallback` is invoked (see [&sect; Component lifecycle](#component-lifecycle)). This ensures not only that your dependency component's surface DOM and properties are available, but that it has rendered at least once.
 
 ```js
 class SomeComponent extends declarative(HTMLElement) {
