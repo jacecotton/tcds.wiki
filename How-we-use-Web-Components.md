@@ -363,3 +363,21 @@ class SomeComponent extends declarative(HTMLElement) {
   }
 }
 ```
+
+Generally, waiting for the definition to load is sufficient, but for extreme cases, the `declarative` mixin provides a `whenMounted` promise which resolves at the same time `mountedCallback` is invoked (see [&sect; Component lifecycle](#component-lifecycle)).
+
+```js
+class SomeComponent extends declarative(HTMLElement) {
+  constructor() {
+    ...
+  }
+
+  async connectedCallback() {
+    const parent = this.closest("parent-component");
+
+    await parent.whenMounted().then(() => {
+      this.requestUpdate();
+    });
+  }
+}
+```
