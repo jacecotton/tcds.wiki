@@ -223,7 +223,7 @@ class ClickCounter extends declarative(HTMLElement) {
 
 Similar to `isConnected`, there is also an `isMounted` boolean corresponding to `mountedCallback`.
 
-Similar to the `whenDefined` promise, there is also a `whenMounted` promise corresponding to `mountedCallback`. Rather than using this on `customElements`, this is a property of all custom element instances (e.g. `document.querySelector("custom-element").whenMounted().then(() => console.log("Component has completed first render"));`.
+Similar to the `whenDefined` promise, there is also a `whenMounted` promise corresponding to `mountedCallback`. Rather than using this on `customElements`, this is a property of all custom element instances (e.g. `await document.querySelector("custom-element").whenMounted().then(() => console.log("Component has completed first render"));`.
 
 ## Styling
 You can embed inline styles in the template.
