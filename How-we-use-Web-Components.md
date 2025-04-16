@@ -62,7 +62,7 @@ class FruitList extends declarative(HTMLElement) {
 }
 ```
 
-Versus without tagged templates:
+Without tagged templates:
 
 ```js
 ...
@@ -86,8 +86,8 @@ class FruitList extends declarative(HTMLElement) {
 ```
 </details>
 
-## Reactivity
-`requestUpdate` will trigger a re-evaluation of the `template` and re-apply it to the shadow root. So, you can interpolate data (strings, data coerce-able to strings, and expressions that evaluate to strings) inside the template, and then make any relevant data reactive by calling `requestUpdate` when that data changes (using setters, proxies, network responses, etc.)
+### Reactivity
+`requestUpdate` will trigger a re-evaluation of the `template` and re-apply it to the shadow root. So, you can interpolate data (strings and data coercible to strings) inside the template, and then make any relevant data reactive by calling `requestUpdate` when that data changes or should be refreshed (e.g. inside setters, proxies, event listeners, lifecycle callbacks, etc.)
 
 ```js
 class ClickCounter extends declarative(HTMLElement) {
@@ -133,11 +133,11 @@ customElements.define("click-counter", ClickCounter);
 <details>
   <summary>Performance notes</summary>
 
-> * Back-to-back `requestUpdate` calls (those made within a single [animation frame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)) will be debounced and batched for efficiency.
-> * When `requestUpdate` is called, it will compare the re-evaluated `template` against the live shadow DOM and only update detected changes.
+> * After the first render, back-to-back `requestUpdate` calls (those made within a single [animation frame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)) will be debounced and batched for efficiency.
+> * When `requestUpdate` is called, it will compare the re-evaluated `template` against the live shadow DOM and only update detected changes using basic DOM reconciliation (see `reconcile`).
 </details>
 
-But remember, a best practice is to [reflect internal properties to the DOM and vice versa](https://web.dev/articles/custom-elements-best-practices#aim-to-keep-primitive-data-attributes-and-properties-in-sync,-reflecting-from-property-to-attribute,-and-vice-versa.). Property getters should read from the element's respective attributes, and setters should set/toggle attributes. Thus, `requestUpdate` should be called primarily, if not only, in `attributeChangedCallback` (which runs any time an attribute specified in `observedAttributes` is changed).
+But remember, a best practice is to [reflect internal properties to the DOM and vice versa](https://web.dev/articles/custom-elements-best-practices#aim-to-keep-primitive-data-attributes-and-properties-in-sync,-reflecting-from-property-to-attribute,-and-vice-versa.). Property getters should read from the element's respective attributes, and setters should set/toggle attributes. Thus, other than in `connectedCallback` for the first render, `requestUpdate` should be called primarily, if not only, in `attributeChangedCallback` (which runs any time an attribute specified in `observedAttributes` is changed).
 
 ```js
 class ClickCounter extends declarative(HTMLElement) {
@@ -184,10 +184,10 @@ class ClickCounter extends declarative(HTMLElement) {
 customElements.define("click-counter", ClickCounter);
 ```
 
-(You probably wouldn't need to actually reflect `count` in the real world, since `count` is explicitly tracking a specific user action, but we did for demonstration purposes.)
+(You probably wouldn't need to actually reflect `count` in the real world—this is just for demonstration purposes.)
 
 #### Component lifecycle
-`mountedCallback` and `updatedCallback` hooks are available for performing *imperative* operations that cannot be expressed declaratively in the template (such as DOM manipulation).
+`mountedCallback` and `updatedCallback` hooks are available for performing imperative operations that cannot be expressed declaratively in the template (such as DOM manipulation).
 
 ```js
 class ClickCounter extends declarative(HTMLElement) {
@@ -244,7 +244,7 @@ class SomeComponent extends declarative(HTMLElement) {
 }
 ```
 
-Or, you could use the [Constructable StyleSheets API](https://web.dev/articles/constructable-stylesheets), which provides for programmatic control over the stylesheet, as well as separation from the shadow DOM template.
+Or, you could use [Constructable Stylesheets](https://web.dev/articles/constructable-stylesheets), which provides for programmatic control over the stylesheet, as well as separation from the shadow DOM template.
 
 Natively, this can be achieved by writing the CSS in a local property and instantiating a `CSSStyleSheet` manually:
 
@@ -267,7 +267,7 @@ class SomeComponent extends HTMLElement {
 }
 ```
 
-For convenience, we use [`constructable-style-loader`](https://github.com/alextech/constructable-style-loader) to separate the CSS into its own file and import it to the script file, ready for adoption. This is optional.
+For convenience, we use [`constructable-style-loader`](https://github.com/alextech/constructable-style-loader) to separate the CSS into its own file and import it to the script file, ready for adoption. This is optional, and only used in the absence of sufficient [browser support for ES import attributes](https://caniuse.com/?search=import%20attributes).
 
 ```js
 import styles from "./styles.css";
@@ -281,30 +281,34 @@ class SomeComponent extends HTMLElement {
 }
 ```
 
-Remember that shadow DOM styles are encapsulated, so by default, it will share no styles with the rest of the Design System or website. Since you cannot adopt an external stylesheet to the `shadowRoot`, we provide a convenient utility to bring in the shared Design System stylesheet to your component's shadow DOM. Simply prepend an `importSharedStyles` reference to your `declarative` element's `template`:
+Remember that shadow DOM styles are encapsulated, so by default, it will share no styles with the rest of the Design System or website, in or out. To adopt the Design System's base stylesheet into your shadow root, you can import `baseStyles` from our utilities, which is a `CSSStyleSheet` instance. Import this and then adopt it like normal.
 
 ```js
-import {declarative, importSharedStyles} from "../utilities/index.js";
+import {baseStyles} from "../utilities/index.js";
+import localStyles from "./styles.css";
 
-class SomeComponent extends declarative(HTMLElement) {
-  get template() {
-    return importSharedStyles() + html`
-      ...
-    `;
+class SomeComponent extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({mode: "open"});
+    this.shadowRoot.adoptedStyleSheets = [baseStyles, localStyles];
   }
 }
 ```
 
 <details>
-  <summary>Technical information</summary>
+<summary>Troubleshooting</summary>
 
-`importSharedStyles` looks for a stylesheet in the outer document with a `[title]` of `tcds`. If it finds one, it will create inline `<style>` tags and `@import` the stylesheet, using the path defined in the `[href]` of the `<link>`. If it doesn't find one, as a last resort it will pull a copy from a CDN (via unpkg). This is considerably slower, however, so always ensure that a `[title="tcds"]` attribute is present in the `<link>` reference to the Design System's main stylesheet when you use it in your project.
+> **If `baseStyles` doesn't seem to be applying to your shadow DOM**, make sure the base stylesheet reference in the `head` of your document has a `[title=tcds]` attribute.
+
+> **If you're compiling the Design System yourself and updates are not reflecting**, invalidate the site cache to get a new cache token, which the `baseStyles` script uses to store the serialized stylesheet in `localStorage`. If you're not using cache tokens, manually adjust the `styleSheetVersion` constant in `baseStyles.js`.
 </details>
 
+## Timing gotchas
 ### Lazy loading dynamic properties
 If a component user attempts to set a property before a component definition has been loaded, then that property's getter or setter won't intercede.
 
-Best practice is to refresh all dynamic properties (by deleting and re-setting them) on `connectedCallback`. We provide a convenient utility for doing so called `refreshProperties`:
+A best practice is to refresh all dynamic properties (by deleting and re-setting them) in `connectedCallback`. We provide a convenient utility for doing so called `refreshProperties`.
 
 ```js
 import {refreshProperties} from "../utilities/index.js";
@@ -315,6 +319,47 @@ class SomeComponent extends HTMLElement {
 
   connectedCallback() {
     refreshProperties.apply(this, ["someProperty"]);
+  }
+}
+```
+
+### Parent/child component dependencies
+If your component depends on a child or parent component, such as by reading its DOM or properties, you will likely run into issues.
+
+The first time a component is rendered with `requestUpdate`, the update process will be triggered immediately (instead of being debounced via `requestAnimationFrame` in order to batch back-to-back update requests). To further optimize performance, this first render skips the normal DOM diffing process, instead bulk-applying the template via `innerHTML`. This means your dependent component may complete its first render before any dependencies have been upgraded or even loaded in the DOM.
+
+To best handle this, asynchronously call your first `requestUpdate`, awaiting something like your dependencies' `whenDefined` promise.
+
+```js
+class SomeComponent extends declarative(HTMLElement) {
+  constructor() {
+    ...
+  }
+
+  async connectedCallback() {
+    await customElements.whenDefined("parent-component").then(() => {
+      this.requestUpdate();
+    });
+  }
+}
+```
+
+Or if you have multiple dependencies:
+
+```js
+class SomeComponent extends declarative(HTMLElement) {
+  constructor() {
+    ...
+  }
+
+  async connectedCallback() {
+    await Promise.all(
+      ["parent-component", "child-component"].map((element) => {
+        return customElements.whenDefined(element)
+      })
+    ).then(() => {
+      this.requestUpdate();
+    });
   }
 }
 ```
