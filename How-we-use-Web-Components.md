@@ -373,9 +373,12 @@ class SomeComponent extends declarative(HTMLElement) {
   }
 
   async connectedCallback() {
-    const parent = this.closest("parent-component");
-
-    await parent.whenMounted().then(() => {
+    // This would probably only be useful in a context where `some-component`
+    // is used inside the shadow DOM of e.g. `parent-component`, so we're
+    // awaiting `whenMounted`'s resolution on the current root node's host
+    // element. But you can await `whenMounted` of any custom element that
+    // uses `declarative`.
+    await this.getRootNode().host.whenMounted().then(() => {
       this.requestUpdate();
     });
   }
