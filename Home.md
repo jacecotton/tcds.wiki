@@ -1,1 +1,1 @@
-Welcome to the tcds wiki!
+This wiki will be used to document internal technical information about Texas Children's Design System, as well as best practices and coding standards for contributing.
