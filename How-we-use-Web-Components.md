@@ -332,7 +332,7 @@ If your component depends on a child or parent component, such as by reading its
 
 The first time a component is rendered with `requestUpdate`, the update process will be triggered immediately (instead of being debounced via `requestAnimationFrame` in order to batch back-to-back update requests). To further optimize performance, this first render skips the normal DOM diffing process, instead bulk-applying the template via `innerHTML`. This means your dependent component may complete its first render before any dependencies have been upgraded or even loaded in the DOM.
 
-To best handle this, asynchronously call your first `requestUpdate`, awaiting something like your dependencies' `whenDefined` promise.
+To best handle this, asynchronously call your first `requestUpdate`, awaiting something like your dependency's `whenDefined` promise.
 
 ```js
 class SomeComponent extends declarative(HTMLElement) {
