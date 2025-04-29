@@ -8,8 +8,10 @@ This page documents utilities the Design System provides to cover functional gap
 ## Declarative templating
 Import and use the `declarative` [class mixin](https://justinfagnani.com/2015/12/21/real-mixins-with-javascript-classes/) to be able to define your shadow DOM markup in a `template` property, and trigger (re-)renders with `requestUpdate`. (This only works for [elements that can have a shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow#elements_you_can_attach_a_shadow_to).)
 
+Your `template` property should return a template literal tagged with `html`.
+
 ```js
-import {declarative} from "../utilities/index.js";
+import {declarative, html} from "../utilities/index.js";
 
 class ClickCounter extends declarative(HTMLElement) {
   constructor() {
@@ -18,7 +20,7 @@ class ClickCounter extends declarative(HTMLElement) {
   }
 
   get template() {
-    return `
+    return html`
       <button>Clicked 0 times</button>
     `;
   }
@@ -31,60 +33,6 @@ class ClickCounter extends declarative(HTMLElement) {
 
 customElements.define("click-counter", ClickCounter);
 ```
-
-<details>
-  <summary>Tagged template literals</summary>
-
-The Design System provides an `html` utility for creating tagged template literals. Combined with an editor extension like [lit-html](https://marketplace.visualstudio.com/items?itemName=bierner.lit-html) for VS Code, this provides HTML syntax highlighting for your templates.
-
-Because it converts your string to an array and then `join`s them, it also allows you to `map` over items without `join`ing them at the end yourself.
-
-With tagged templates:
-
-```js
-import {declarative, html} from "../utilities/index.js";
-
-class FruitList extends declarative(HTMLElement) {
-  fruits = ["apple", "banana", "coconut"];
-
-  constructor() {
-    ...
-  }
-
-  get template() {
-    return html`
-      <h3>Fruits</h3>
-      <ul>
-        ${this.fruits.map(fruit => html`<li>${fruit}</li>`)}
-      </ul>
-    `;
-  }
-}
-```
-
-Without tagged templates:
-
-```js
-...
-
-class FruitList extends declarative(HTMLElement) {
-  fruits = ["apple", "banana", "coconut"];
-
-  constructor() {
-    ...
-  }
-
-  get template() {
-    return `
-      <h3>Fruits</h3>
-      <ul>
-        ${this.fruits.map(fruit => `<li>${fruit}</li>`).join("")}
-      </ul>
-    `;
-  }
-}
-```
-</details>
 
 ### Reactivity
 `requestUpdate` will trigger a re-evaluation of the `template` and re-apply it to the shadow root. So, you can interpolate data (strings and data coercible to strings) inside the template, and then make any relevant data reactive by calling `requestUpdate` when that data changes or should be refreshed (e.g. inside setters, proxies, event listeners, lifecycle callbacks, etc.)
@@ -134,7 +82,7 @@ customElements.define("click-counter", ClickCounter);
   <summary>Performance notes</summary>
 
 > * After the first render, back-to-back `requestUpdate` calls (those made within a single [animation frame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)) will be debounced and batched for efficiency.
-> * When `requestUpdate` is called, it will compare the re-evaluated `template` against the live shadow DOM and only update detected changes using [`lit-html`](https://github.com/lit/lit/blob/main/packages/lit-html/src/lit-html.ts) for DOM reconciliation.
+> * When `requestUpdate` is called, it will compare the re-evaluated `template` against the live shadow DOM and only update detected changes using DOM reconciliation ([`lit-html`](https://github.com/lit/lit/blob/main/packages/lit-html/src/lit-html.ts) under the hood).
 </details>
 
 But remember, a best practice is to [reflect internal properties to the DOM and vice versa](https://web.dev/articles/custom-elements-best-practices#aim-to-keep-primitive-data-attributes-and-properties-in-sync,-reflecting-from-property-to-attribute,-and-vice-versa.). Property getters should read from the element's respective attributes, and setters should set/toggle attributes. Thus, other than in `connectedCallback` for the first render, `requestUpdate` should be called primarily, if not only, in `attributeChangedCallback` (which runs any time an attribute specified in `observedAttributes` is changed).
