@@ -134,7 +134,7 @@ customElements.define("click-counter", ClickCounter);
   <summary>Performance notes</summary>
 
 > * After the first render, back-to-back `requestUpdate` calls (those made within a single [animation frame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)) will be debounced and batched for efficiency.
-> * When `requestUpdate` is called, it will compare the re-evaluated `template` against the live shadow DOM and only update detected changes using basic DOM reconciliation (see `reconcile`).
+> * When `requestUpdate` is called, it will compare the re-evaluated `template` against the live shadow DOM and only update detected changes using [`lit-html`](https://github.com/lit/lit/blob/main/packages/lit-html/src/lit-html.ts) for DOM reconciliation.
 </details>
 
 But remember, a best practice is to [reflect internal properties to the DOM and vice versa](https://web.dev/articles/custom-elements-best-practices#aim-to-keep-primitive-data-attributes-and-properties-in-sync,-reflecting-from-property-to-attribute,-and-vice-versa.). Property getters should read from the element's respective attributes, and setters should set/toggle attributes. Thus, other than in `connectedCallback` for the first render, `requestUpdate` should be called primarily, if not only, in `attributeChangedCallback` (which runs any time an attribute specified in `observedAttributes` is changed).
