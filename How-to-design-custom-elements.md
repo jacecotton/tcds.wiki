@@ -11,7 +11,7 @@ You do this by expecting the user to provide semantic markup with server-rendere
 If your component lacks interactivity and can be created with simple, flat markup, it probably doesn't need to be a custom element.
 
 ### Separation of concerns
-As alluded to above, a component's script should primarily be concerned with using the shadow DOM for its internal implementation details only, avoiding secondary effects in the light DOM. In addition to the strong encapsulation leveraged, this also creates a clear logical separation between content and semantics vs. interactivity and structure.
+A component's script should be primarily concerned with using the shadow DOM for its internal implementation details, avoiding secondary effects in the light DOM. In addition to the strong encapsulation leveraged, this also creates a clear logical separation between content and semantics vs. interactivity and structure.
 
 Consequently, avoid expecting the component user/server to provide skeletal markup that the script then hooks into to create its interactive features, or that the stylesheet uses for the upgraded visual experience. Reciprocally, don't pollute the light DOM with side effects from the script. Theoretically, component users should have no awareness or cause to care about what's going on in the shadow DOM, nor have to worry about unknown changes to their side of the DOM caused simply by executing your script.
 
