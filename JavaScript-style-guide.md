@@ -2,10 +2,10 @@
 Copy-paste boilerplate:
 ```js
 class {
-  // #region Private fields
+  // #region Protected fields
   // #endregion
 
-  // #region Protected fields
+  // #region Private fields
   // #endregion
 
   // #region Public properties
