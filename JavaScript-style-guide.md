@@ -8,34 +8,34 @@ class {
   // #region Protected fields
   // #endregion
 
-  // #region Public properties
+  // #region Private properties
   // #endregion
 
   // #region Protected properties
   // #endregion
 
-  // #region Private properties
+  // #region Public properties
   // #endregion
 
   // #region Constructor
   // #endregion
 
-  // #region Public query methods
+  // #region Private query methods
   // #endregion
 
   // #region Protected query methods
   // #endregion
 
-  // #region Private query methods
+  // #region Public query methods
   // #endregion
 
-  // #region Public command methods  
+  // #region Private command methods
   // #endregion
 
   // #region Protected command methods  
   // #endregion
 
-  // #region Private command methods
+  // #region Public command methods  
   // #endregion
 }
 ```
