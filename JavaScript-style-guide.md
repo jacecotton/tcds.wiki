@@ -1,41 +1,31 @@
 ## Class organization
+List by member type (fields, then properties, then constructor, then methods) and then by access type, descending (public, protected, private).
+
+* Fields will almost always be private.
+* Properties (getters/setters) will almost always be public.
+* Methods can generally be organized by whether they're query or command methods.
+  * Query methods are pure and simply return values.
+  * Command methods typically modify state and/or perform tasks.
+
 Copy-paste boilerplate:
 ```js
 class {
-  // #region Protected fields
-  // #endregion
-
   // #region Private fields
   // #endregion
 
   // #region Public properties
   // #endregion
 
-  // #region Protected properties
-  // #endregion
-
-  // #region Private properties
-  // #endregion
-
   // #region Constructor
   // #endregion
 
-  // #region Public query methods
+  // #region Public methods
   // #endregion
 
-  // #region Protected query methods
+  // #region Protected methods
   // #endregion
 
-  // #region Private query methods
-  // #endregion
-
-  // #region Public command methods  
-  // #endregion
-
-  // #region Protected command methods  
-  // #endregion
-
-  // #region Private command methods
+  // #region Private methods
   // #endregion
 }
 ```
