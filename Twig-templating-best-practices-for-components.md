@@ -3,7 +3,7 @@ While the Design System does its best to be platform-agnostic, there are some co
 ### Attributes
 Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21Attribute.php/class/Attribute/11.x) when working with attributes in Twig.
 
-```
+```twig
 {% set classes = ["some-component"] %}
 
 {% set attributes = attributes.addClass(classes) %}
@@ -17,7 +17,7 @@ This is probably the biggest Drupalism, however it has been abstracted as an ind
 
 Never assume the `attributes` is passed in the invoking context. Instantiate the object by using the [`create_attribute` function](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21TwigExtension.php/function/TwigExtension%3A%3AcreateAttribute/11.x) (especially when dealing with child element attributes):
 
-```
+```twig
 {% set attributes = attributes|default(create_attribute()) %}
 {% set classes = ["some-component"] %}
 {% set attributes = attributes.addClass(classes) %}
@@ -33,12 +33,12 @@ Never assume the `attributes` is passed in the invoking context. Instantiate the
 ### Default values
 Put defaults in the `.component.yml` configuration, not in Twig.
 
-```
+```twig
 {# Don't do this. #}
 {% set some_prop = some_prop|default("Some value") %}
 ```
 
-```
+```yml
 # Do this instead.
 props:
   type: object
@@ -52,7 +52,7 @@ props:
 
 **Note:** There are still many valid use cases for `|default`, like if you have an internal variable that can contain/operates on a nullable prop. For example:
 
-```
+```twig
 {# This is still okay. #}
 {% set _classes = ["some-class", classes|default([])] %}
 ```
@@ -64,7 +64,7 @@ In Canvas-compatible SDCs, the only way to have `null` defaults is for the prop 
 
 Due to Canvas' transform chain, the way to make a nullable `enum` prop is to use the string `"none"` as the canonical equivalent to `null` and as the first item in the `examples` array. Example:
 
-```
+```yml
 props:
   type: object
   properties:
@@ -78,7 +78,7 @@ props:
 
 Then in Twig, you should test for definition, truthiness, *and* inequality to `"none"`:
 
-```
+```twig
 {% if some_prop is defined and some_prop and some_prop != "none" %}
   ...
 {% endif %}
@@ -86,7 +86,7 @@ Then in Twig, you should test for definition, truthiness, *and* inequality to `"
 
 Or, more concisely:
 
-```
+```twig
 {% if some_prop|default("none") != "none" %}
   ...
 {% endif %}
@@ -97,7 +97,7 @@ For consistency, avoid using other strings like `"default"`, `"auto"`, or `"null
 ### Prop shapes
 Drupal Canvas uses shallow equality checks for prop updates (Redux in the frontend), so its form widget mapping doesn't natively cooperate with arbitrary compound props.
 
-```
+```yml
 # This doesn't work!
 props:
   type: object
@@ -114,7 +114,7 @@ props:
           title: Link Text
 ```
 
-```
+```yml
 # You have to do this instead.
 props:
   type: object
@@ -129,7 +129,7 @@ props:
 
 To avoid forcing downstream developers to implement hooks for compound prop shapes, component templates should support the `snake_case` flat props defined in their `.component.yml` files, as alternatives to the preferred object-oriented API:
 
-```
+```twig
 {% set link = link|default({
   href: link_href,
   text: link_text,
@@ -139,13 +139,13 @@ To avoid forcing downstream developers to implement hooks for compound prop shap
 ### Rendering slots
 At a minimum, you can render slots by mapping them to Twig blocks:
 
-```
+```twig
 {% block some_slot %}{% endblock %}
 ```
 
 However, we recommend supporting every slot as a simple prop as well:
 
-```
+```twig
 {% block some_slot %}{{ some_slot }}{% endblock %}
 ```
 
