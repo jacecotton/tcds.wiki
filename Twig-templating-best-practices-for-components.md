@@ -95,7 +95,7 @@ Or, more concisely:
 For consistency, avoid using other strings like `"default"`, `"auto"`, or `"null"`.
 
 ### Prop shapes
-Drupal Canvas uses shallow equality checks for prop updates (Redux in the frontend), so its form widget mapping doesn't natively cooperate with compound props.
+Drupal Canvas uses shallow equality checks for prop updates (Redux in the frontend), so its form widget mapping doesn't natively cooperate with arbitrary compound props.
 
 ```
 # This doesn't work!
