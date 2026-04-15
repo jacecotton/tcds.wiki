@@ -46,11 +46,6 @@ To avoid forcing downstream developers to implement hooks for compound prop shap
 {# Still use `link.href` and `link.text` throughout the rest of the template. #}
 ```
 
-### Prop vs. attribute parity
-A component's API should match its corresponding markup as much as possible, as long as it is not also used for more generic purposes.
-
-For instance, a prop for the URL of a link or image should use `href` and `src`, respectively, not `url`.
-
 ## Logic
 
 ### Default values
