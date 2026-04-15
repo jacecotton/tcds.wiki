@@ -3,7 +3,7 @@ While the Design System does its best to be platform-agnostic, there are some co
 ## Naming
 
 ### Compound props
-Drupal Canvas uses shallow equality checks for prop updates (Redux in the frontend), so its form widget mapping doesn't natively cooperate with arbitrary compound props.
+Drupal Canvas uses shallow equality checks for prop updates (Redux in the frontend), so its form widget mapping doesn't natively cooperate with arbitrary compound props (despite some examples in older Canvas/XB documentation implying otherwise):
 
 ```yml
 # This doesn't work!
