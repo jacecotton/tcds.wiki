@@ -127,7 +127,7 @@ props:
       title: Link Text
 ```
 
-To avoid forcing downstream developers to implement hooks for compound prop shapes, component templates should use `snake_case` flat props or support equivalents, such as by doing something like:
+To avoid forcing downstream developers to implement hooks for compound prop shapes, component templates should support the `snake_case` flat props defined in their `.component.yml` files, as alternatives to the preferred object-oriented API:
 
 ```
 {% set link = link|default({
