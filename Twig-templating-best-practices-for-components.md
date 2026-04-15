@@ -42,9 +42,9 @@ To avoid forcing downstream developers to implement hooks for compound prop shap
   href: link_href,
   text: link_text,
 }) %}
-
-{# Still use `link.href` and `link.text` throughout the rest of the template. #}
 ```
+
+In this example, you would still use `link.href` and `link.text` in the rest of the template and when including/embedding the template elsewhere in Twig.
 
 ## Logic
 
