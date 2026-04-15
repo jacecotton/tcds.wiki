@@ -1,4 +1,4 @@
-While the Design System does its best to be platform-agnostic, there are some constraints we observe to optimize for Drupal compatibility (and particularly Canvas). These are documented as follows.
+While the Design System does its best to be platform-agnostic, there are some constraints we observe to optimize for Drupal compatibility (and particularly Canvas).
 
 ### Attributes
 Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21Attribute.php/class/Attribute/11.x) when working with attributes in Twig.
