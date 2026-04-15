@@ -72,7 +72,7 @@ props:
 
 ```twig
 {# This is still okay. #}
-{% set _classes = ["some-class", classes|default([])] %}
+{% set _classes = ["some-class", classes|default("")] %}
 ```
 
 So don't blindly remove instances of `|default`.
