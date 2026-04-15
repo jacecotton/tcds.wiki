@@ -1,6 +1,6 @@
 While the Design System does its best to be platform-agnostic, there are some constraints we observe to optimize for Drupal compatibility (and particularly Canvas). These are documented as follows.
 
-## Attributes
+### Attributes
 Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21Attribute.php/class/Attribute/11.x) when working with attributes in Twig.
 
 ```
@@ -30,7 +30,7 @@ Never assume the `attributes` is passed in the invoking context. Instantiate the
 </div>
 ```
 
-## Default values
+### Default values
 Put defaults in the `.component.yml` configuration, not in Twig.
 
 ```
@@ -59,7 +59,7 @@ props:
 
 So don't blindly remove instances of `|default`.
 
-## `null` defaults
+### `null` defaults
 In Canvas-compatible SDCs, the only way to have `null` defaults is for the prop to not be an `enum` and not be `required`.
 
 Due to Canvas' transform chain, the way to make a nullable `enum` prop is to use the string `"none"` as the canonical equivalent to `null` and as the first item in the `examples` array. Example:
@@ -94,7 +94,7 @@ Or, more concisely:
 
 For consistency, avoid using other strings like `"default"`, `"auto"`, or `"null"`.
 
-## Prop shapes
+### Prop shapes
 Drupal Canvas uses shallow equality checks for prop updates (Redux in the frontend), so its form widget mapping doesn't natively cooperate with compound props.
 
 ```
@@ -135,3 +135,18 @@ To avoid forcing downstream developers to implement hooks for compound prop shap
   text: link_text,
 }) %}
 ```
+
+### Rendering slots
+At a minimum, you can render slots by mapping them to Twig blocks:
+
+```
+{% block some_slot %}{% endblock %}
+```
+
+However, we recommend supporting every slot as a simple prop as well:
+
+```
+{% block some_slot %}{{ some_slot }}{% endblock %}
+```
+
+Just don't define `some_slot` in the `props` object in the `.component.yml` file.
