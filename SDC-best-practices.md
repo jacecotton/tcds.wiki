@@ -107,3 +107,17 @@ However, we recommend supporting every slot as a simple prop as well:
 ```
 
 Just don't define `some_slot` in the `props` object in the `.component.yml` file.
+
+## Syntax
+### YAML
+Always quote string values in YAML, as a matter of consistency with cases where there's risk of confusion or accidental type changes when using special words (i.e. `null` as `null` vs. `'null'` as `string`).
+
+```
+props:
+  type: object
+  properties:
+    variant:
+      type: string
+      title: Variant
+      enum: ['secondary', 'outline']
+```
