@@ -51,9 +51,9 @@ In this example, you would still use `link.url` and `link.text` in the rest of t
 ## Logic
 
 ### `null` defaults
-In Canvas-compatible SDC YAML configuration, the only way to *technically* have `null` defaults is for the prop to not be an `enum` and not be `required`.
+Due to Canvas-specific constraints, to make an `enum` prop effectively default to `null` in Twig, configure it to start unset in Canvas, then normalize the missing variable in the template.
 
-Due to Canvas compatibility constraints, the way to make an `enum` prop that defaults to `null` is to omit `examples` and `default`, not to include `null` in the `type`, and omit the prop from `required`:
+Omit `examples`, keep the prop out of `required`, and do not add `null` to `type` or `enum`. Also omit `default` so the configuration consistently documents that there is no initial selection:
 
 ```yml
 props:
@@ -65,13 +65,13 @@ props:
       enum: ['secondary', 'outline']
 ```
 
-This will make the prop **unset** by default (`- None -`), and omit the corresponding variable entirely from the Twig context. Normalization to `null` then has to happen in Twig:
+This will leave the prop as `- None -` by default in Canvas, which will omit the corresponding variable entirely from the Twig context. Normalization to `null` then has to happen in Twig:
 
 ```twig
 {% set variant = variant ?? null %}
 ```
 
-Otherwise, `variant is not defined`, and accessing it unguarded will throw an exception (when `strict_variables: true`). And it still remains the case that other callers cannot explicitly pass anything other than a string to `variant`. To set it conditionally, the object containing `variant` needs to be merged conditionally:
+Otherwise, `variant is not defined`, and accessing it unguarded will throw an exception (when `strict_variables: true`). And it still remains the case that other callers cannot explicitly pass anything other than one of the enumerated string values to `variant`. To set it conditionally, the object containing `variant` needs to be merged conditionally:
 
 ```twig
 {{ include("tcds:button", {
