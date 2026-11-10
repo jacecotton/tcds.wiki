@@ -60,7 +60,7 @@ props:
     variant:
       type: string
       title: Variant
-      enum: ["secondary", "outline"]
+      enum: ['secondary', 'outline']
 ```
 
 This will make the prop **unset** by default (`- None -`), and omit the corresponding variable entirely from the Twig context. Therefore, for the prop to be `null` by default you will have to normalize it in Twig:
