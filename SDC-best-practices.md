@@ -114,7 +114,7 @@ At a minimum, you can render slots by mapping them to Twig blocks:
 {% block some_slot %}{% endblock %}
 ```
 
-However, we recommend supporting every slot as a simple prop as well:
+However, we recommend supporting every slot as a simple variable as well:
 
 ```twig
 {% block some_slot %}{{ some_slot }}{% endblock %}
