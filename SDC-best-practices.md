@@ -1,5 +1,7 @@
 While the Design System does its best to be platform-agnostic, there are some constraints we observe to optimize for Drupal compatibility (and particularly Canvas).
 
+Documented here are the sneakier gotchas we ran into and project-specific preferences, not necessarily conventions and best practices that are already well documented.
+
 ## Naming
 
 ### Compound props
