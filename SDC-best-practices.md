@@ -5,7 +5,7 @@ Documented here are the sneakier gotchas we ran into and project-specific prefer
 ## Naming
 
 ### Compound props
-Drupal Canvas uses shallow equality checks for prop updates, so its form widget mapping doesn't natively cooperate with arbitrary compound props (despite some examples in older Canvas/XB documentation implying otherwise):
+Drupal Canvas maps form widgets to known prop schemas, so it doesn't natively know how to handle arbitrary compound props (despite some examples in older Canvas/XB documentation implying otherwise):
 
 ```yml
 # This doesn't work!
@@ -24,6 +24,8 @@ props:
           title: Link Text
 ```
 
+Without custom shape/widget integration, a simple workaround is to use flat props:
+
 ```yml
 # You have to do this instead.
 props:
@@ -37,16 +39,18 @@ props:
       title: Link Text
 ```
 
-To avoid forcing downstream developers to implement hooks for compound prop shapes, component templates should support flat `snake_case` fallbacks to the canonical object-oriented API:
+As a general rule, avoid forcing downstream developers to implement hooks for compound prop shapes, component templates should support flat `snake_case` fallbacks to the canonical object-oriented API:
 
 ```twig
-{% set link = link|default({
-  url: link_url,
-  text: link_text,
-}) %}
+{% set link = link ?? {
+  url: link_url ?? null,
+  text: link_text ?? null,
+} %}
 ```
 
-In this example, you would still use `link.url` and `link.text` in the rest of the template and when including/embedding the template elsewhere in Twig.
+In this example, you would still use `link.url` and `link.text` in the rest of the template and when including/embedding the template elsewhere in Twig. Worth noting:
+* You can't mix both the compound prop shape and flat props; choose one or the other for each template call.
+* The compound props will not be validated against the component config; treat them as more "internal".
 
 ## Logic
 
