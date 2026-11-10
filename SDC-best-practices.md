@@ -85,6 +85,14 @@ Otherwise, `variant is not defined`, and accessing it unguarded will throw an ex
 } : {}), with_context=false) }}
 ```
 
+### Shared context
+Always use explicit component inputs rather than using shared context. This prevents bugs from ambient property values, and makes debugging easier by explicitly surfacing available variables:
+
+```twig
+{{ include("tcds:button", {...}, with_context=false) }}
+{% embed "tcds:button" with {...} only %}
+```
+
 ## Rendering
 ### Attributes
 Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21Attribute.php/class/Attribute/11.x) when working with attributes in Twig.
