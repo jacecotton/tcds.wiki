@@ -112,7 +112,7 @@ Just don't define `some_slot` in the `props` object in the `.component.yml` file
 ### YAML
 Always quote string values in YAML, as a matter of consistency with cases where there's risk of confusion or accidental type changes when using special words (i.e. `null` as `null` vs. `'null'` as `string`).
 
-```
+```yaml
 props:
   type: object
   properties:
