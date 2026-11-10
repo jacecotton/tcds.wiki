@@ -39,7 +39,7 @@ props:
       title: Link Text
 ```
 
-As a general rule, avoid forcing downstream developers to implement hooks for compound prop shapes, component templates should support flat `snake_case` fallbacks to the canonical object-oriented API:
+As a general rule, avoid forcing downstream developers to implement hooks for compound prop shapes. Component templates should support flat `snake_case` fallbacks to the canonical object-oriented API:
 
 ```twig
 {% set link = link ?? {
