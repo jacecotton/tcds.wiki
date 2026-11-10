@@ -1,5 +1,3 @@
-**First read [[How we use Web Components]] and [[How to read component API tables]]**
-
 When creating new custom elements for the Design System, specifically from an API design perspective, there are some best practices to keep in mind.
 
 ## Principles
