@@ -53,7 +53,7 @@ In this example, you would still use `link.url` and `link.text` in the rest of t
 ### `null` defaults
 In Canvas-compatible SDC YAML configuration, the only way to *technically* have `null` defaults is for the prop to not be an `enum` and not be `required`.
 
-Due to Canvas' transform chain, the way to treat an `enum` prop as nullable is to omit `examples` and `default`, not to include `null` in the `type`, and omit the prop from `required`:
+Due to Canvas compatibility constraints, the way to make an `enum` prop that defaults to `null` is to omit `examples` and `default`, not to include `null` in the `type`, and omit the prop from `required`:
 
 ```yml
 props:
@@ -71,7 +71,15 @@ This will make the prop **unset** by default (`- None -`), and omit the correspo
 {% set variant = variant ?? null %}
 ```
 
-Otherwise, `variant is not defined`, and accessing it unguarded will throw an exception (when `strict_variables: true`). And it still remains the case that other callers cannot explicitly pass `variant: null`—they have to omit it.
+Otherwise, `variant is not defined`, and accessing it unguarded will throw an exception (when `strict_variables: true`). And it still remains the case that other callers cannot explicitly pass anything other than a string to `variant`. To set it conditionally, the object containing `variant` needs to be merged conditionally:
+
+```twig
+{{ include("tcds:button", {
+  label: "My button",
+}|merge(use_variant ? {
+  variant: "secondary",
+} : {}), with_context=false) }}
+```
 
 ## Rendering
 ### Attributes
