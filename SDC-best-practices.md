@@ -99,7 +99,7 @@ Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib
 </div>
 ```
 
-This is probably the biggest Drupalism, however it has been abstracted as an industry-standard pattern in markup-domain Twig (see [Symfony UX Twig Component Attributes](https://symfony.com/bundles/ux-twig-component/current/index.html#attributes) from the creators of Twig, and [drupal-attribute](https://gitlab.com/nightlycommit/drupal-attribute) for JavaScript environments), so it's worth adapting any other environment to regardless.
+This is probably the biggest Drupalism, however it is familiar across markup-domain Twig in other environments (see [Symfony UX Twig Component Attributes](https://symfony.com/bundles/ux-twig-component/current/index.html#attributes) from the creators of Twig, and [drupal-attribute](https://gitlab.com/nightlycommit/drupal-attribute) for JavaScript environments), so it's worth adapting for any other environment regardless.
 
 Never assume the `attributes` is passed in the invoking context. Instantiate the object by using the [`create_attribute` function](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21TwigExtension.php/function/TwigExtension%3A%3AcreateAttribute/11.x) (especially when dealing with child element attributes):
 
@@ -124,7 +124,7 @@ Just don't define `some_slot` in the `props` object in the `.component.yml` file
 
 ## Syntax
 ### YAML
-Always quote string values in YAML, as a matter of consistency with cases where there's risk of confusion or accidental type changes when using special words (i.e. `null` as `null` vs. `'null'` as `string`).
+Always quote string values for `enum` values, examples, defaults, and descriptive text, as a matter of consistency with cases where there's risk of confusion or accidental type changes when using special words (i.e. `null` as `null` vs. `'null'` as `string`).
 
 ```yaml
 props:
