@@ -48,8 +48,8 @@ As a general rule, avoid forcing downstream developers to implement hooks for co
 } %}
 ```
 
-In this example, you would still use `link.url` and `link.text` in the rest of the template and when including/embedding the template elsewhere in Twig. Worth noting:
-* You can't mix both the compound prop shape and flat props; choose one or the other for each template call.
+In this example, you would still use `link.url` and `link.text` in the rest of the template and when including/embedding the template elsewhere in Twig. Note:
+* Use one input form per call; when both are supplied, the compound mapping takes precedence.
 * The compound props will not be validated against the component config; treat them as more "internal".
 
 ## Logic
@@ -89,8 +89,8 @@ Otherwise, `variant is not defined`, and accessing it unguarded will throw an ex
 Always use explicit component inputs rather than using shared context. This prevents bugs from ambient property values, and makes debugging easier by explicitly surfacing available variables:
 
 ```twig
-{{ include("tcds:button", {...}, with_context=false) }}
-{% embed "tcds:button" with {...} only %}
+{{ include("tcds:button", button_props, with_context=false) }}
+{% embed "tcds:button" with button_props only %}{% endembed %}
 ```
 
 ## Rendering
@@ -125,10 +125,10 @@ At a minimum, you can render slots by mapping them to Twig blocks:
 However, we recommend supporting every slot as a simple variable as well:
 
 ```twig
-{% block some_slot %}{{ some_slot }}{% endblock %}
+{% block some_slot %}{{ some_slot ?? "" }}{% endblock %}
 ```
 
-Just don't define `some_slot` in the `props` object in the `.component.yml` file.
+Declare `some_slot` under `slots`, not `props`.
 
 ## Syntax
 ### YAML
