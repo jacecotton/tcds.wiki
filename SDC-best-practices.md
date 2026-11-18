@@ -122,6 +122,21 @@ This converts a mapping into an `Attribute` object, preserves an existing `Attri
 
 Existing `Attribute` objects, including empty ones, pass through unchanged. This preserves object identity: the caller and component share the same instance, so mutations made inside the component remain visible to the caller after rendering.
 
+#### Serializing attribute props
+For attributes that should be omitted if there is no value, use `|default(false)` with `setAttribute`:
+
+```
+{% do attributes.setAttribute("some-prop", some_prop|default(false)) %}
+```
+
+Even if `false` is not the "canonical" default of `some_prop`, it ensures the `some-prop` attribute does not appear if `some_prop` is `undefined` or `empty`. Importantly, this will still allow `0` or `'0'`. If the prop type is not numeric, you may need:
+
+```
+{% do attributes.setAttribute("some-prop", (some_prop ?? false) ?: false) %}
+```
+
+This will omit the attribute if `some_prop` is undefined, empty, or otherwise falsy (including `0` and `'0'`).
+
 ### Slots
 At a minimum, you can render slots by mapping them to Twig blocks:
 
