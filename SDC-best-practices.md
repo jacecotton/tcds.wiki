@@ -109,11 +109,18 @@ Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib
 
 This is probably the biggest Drupalism, however it is familiar across markup-domain Twig in other environments (see [Symfony UX Twig Component Attributes](https://symfony.com/bundles/ux-twig-component/current/index.html#attributes) from the creators of Twig, and [drupal-attribute](https://gitlab.com/nightlycommit/drupal-attribute) for JavaScript environments), so it's worth adapting for any other environment regardless.
 
-Never assume the `attributes` is passed in the invoking context. Instantiate the object by using the [`create_attribute` function](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21TwigExtension.php/function/TwigExtension%3A%3AcreateAttribute/11.x) (especially when dealing with child element attributes):
+Do not assume that `attributes` is provided by the caller. Normalize it with [`create_attribute`](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21TwigExtension.php/function/TwigExtension%3A%3AcreateAttribute/11.x):
 
 ```twig
-{% set attributes = create_attribute(attributes|default({})) %}
+{% set attributes = create_attribute((attributes ?? {}) ?: {}) %}
 ```
+
+This converts a mapping into an `Attribute` object, preserves an existing `Attribute` instance, or creates an empty instance when no usable value is provided.
+
+* `attributes ?? {}` supplies an empty mapping when attributes is `undefined` or `null`.
+* `?: {}` replaces any remaining falsy value with an empty mapping.
+
+Existing `Attribute` objects, including empty ones, pass through unchanged. This preserves object identity: the caller and component share the same instance, so mutations made inside the component remain visible to the caller after rendering.
 
 ### Slots
 At a minimum, you can render slots by mapping them to Twig blocks:
