@@ -131,7 +131,7 @@ For attributes that should be omitted if there is no value, use `|default(false)
 
 Even if `false` is not the "canonical" default of `some_prop`, it ensures the `some-prop` attribute does not appear if `some_prop` is `undefined` or `empty`. Importantly, this will still allow `0` or `'0'`. If the prop type is not numeric, you may need:
 
-```
+```twig
 {% do attributes.setAttribute("some-prop", (some_prop ?? false) ?: false) %}
 ```
 
