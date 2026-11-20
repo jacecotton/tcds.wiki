@@ -98,7 +98,7 @@ Always use explicit component inputs rather than using shared context. This prev
 Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21Attribute.php/class/Attribute/11.x) when working with attributes in Twig.
 
 ```twig
-{% set base_class = ["some-component"] %}
+{% set base_class = "some-component" %}
 
 {% do attributes.addClass(base_class) %}
 
