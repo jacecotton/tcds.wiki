@@ -109,6 +109,8 @@ Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib
 
 This is probably the biggest Drupalism, however it is familiar across markup-domain Twig in other environments (see [Symfony UX Twig Component Attributes](https://symfony.com/bundles/ux-twig-component/current/index.html#attributes) from the creators of Twig, and [drupal-attribute](https://gitlab.com/nightlycommit/drupal-attribute) for JavaScript environments), so it's worth adapting for any other environment regardless.
 
+> **Note:** Standard Drupal advice is to omit the space before `{{ attributes }}` because Drupal's `Attribute` implementation renders it already. We ignore this because, as much as possible, we do not want this component library to depend on Drupal's *particular* implementation of `Attribute`, but rather to maintain *compatibility* with it. And it is insignificant if two spaces are rendered before attributes in the rendered HTML.
+
 Do not assume that `attributes` is provided by the caller. Normalize it with [`create_attribute`](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Template%21TwigExtension.php/function/TwigExtension%3A%3AcreateAttribute/11.x):
 
 ```twig
