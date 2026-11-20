@@ -100,7 +100,7 @@ Always use the [`Attribute` object](https://api.drupal.org/api/drupal/core%21lib
 ```twig
 {% set base_class = ["some-component"] %}
 
-{% set attributes = attributes.addClass(base_class) %}
+{% do attributes.addClass(base_class) %}
 
 <div {{ attributes }}>
   ...
@@ -125,7 +125,7 @@ Existing `Attribute` objects, including empty ones, pass through unchanged. This
 #### Serializing attribute props
 For attributes that should be omitted if there is no value, use `|default(false)` with `setAttribute`:
 
-```
+```twig
 {% do attributes.setAttribute("some-prop", some_prop|default(false)) %}
 ```
 
